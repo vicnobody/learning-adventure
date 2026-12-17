@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>知識大冒險：從小一到高三的超能力地圖（108課綱版）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-decor" id="bgDecor" aria-hidden="true"></div>
+
+  <div class="container">
+    <header class="hero">
+      <div>
+        <div class="hero-badge">✨ 台灣 108 課綱 × 小一到高三未來地圖</div>
+        <h1>知識大冒險：從小一到高三的超能力！</h1>
+        <p>
+          國小先從「國語、生活、數學、自然科學、社會」打底，國中進化成「生物、理化、歷史、地理」，高中再變成宇宙級大師！
+          點一下「Muse 小精靈」，他會跳到卡片旁邊，開口講解、幫你打開魔法解答喔！
+        </p>
+        <div class="voice-sample-bar" aria-label="生成式 AI 語音試聽">
+          <span class="voice-sample-label">🎧 生成式 AI 語音試聽：</span>
+          <button class="voice-sample-btn" type="button" data-sample-audio="audio/samples/hsiaoyu.mp3">✨ 曉雨・活潑姐姐</button>
+          <button class="voice-sample-btn" type="button" data-sample-audio="audio/samples/hsiaochen.mp3">🌷 曉臻・溫柔老師</button>
+          <button class="voice-sample-btn" type="button" data-sample-audio="audio/samples/yunjhe.mp3">🌟 雲哲・溫暖哥哥</button>
+          <button class="voice-sample-btn" type="button" data-sample-audio="audio/samples/fish_hsiaochen.wav">🐟 Fish Speech 1.5（曉臻複製）</button>
+          <button class="voice-sample-btn" type="button" data-sample-audio="audio/samples/qwen3_1.7b.wav">🤖 Qwen3-TTS 1.7B（帶語氣）</button>
+          <a class="voice-sample-btn" href="mom-voices.html" target="_blank" style="text-decoration:none;">👩 挑選 20 種媽媽聲音</a>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn-pill btn-tour" id="autoTourBtn" type="button">✨ 讓 Muse 小精靈帶我逛這年級！</button>
+        <button class="btn-pill btn-surprise" id="surpriseBtn" type="button">🎲 隨機抽一題超酷的！</button>
+        <button class="btn-pill btn-chest" id="chestBtn" type="button">⭐ 好奇心寶箱 (<span id="savedCount">0</span>)</button>
+        <button class="btn-pill btn-sound" id="voiceToggle" type="button">🗣️ 語音導覽：開</button>
+      </div>
+    </header>
+
+    <section class="timeline-shell" aria-label="年級冒險地圖">
+      <div class="stage-groups">
+        <span class="stage-label stage-elem">🌱 國小（生活／自然／社會）</span>
+        <span class="stage-label stage-junior">🚀 國中（生物／理化／史地）</span>
+        <span class="stage-label stage-senior">🌌 高中（物理／化學／史地深化）</span>
+      </div>
+      <div class="grade-track" id="gradeTrack"></div>
+    </section>
+
+    <section class="grade-banner" id="gradeBanner"></section>
+    <section class="filter-bar" id="filterBar"></section>
+    <main class="cards-grid" id="cardsGrid"></main>
+  </div>
+
+  <!-- Hopping Animated Guide Character (Muse 小精靈) -->
+  <div class="guide-actor resting" id="guideActor">
+    <div class="guide-bubble" id="guideBubble" style="display:none;">
+      <div class="guide-bubble-header">
+        <span>✨ Muse 小精靈講解中</span>
+        <button class="gb-btn stop" id="stopGuideBtn" type="button">✕ 休息</button>
+      </div>
+      <div id="guideText">嗨！我是 Muse 小精靈！點任何卡片上的「叫我來講」，我就會跳過去打開解答講給你聽喔！</div>
+      <div class="guide-bubble-controls">
+        <button class="gb-btn" id="nextStopBtn" type="button">⏭️ 跳去下一題</button>
+        <button class="gb-btn" id="toggleCollapseBtn" type="button">📂 開關這題解答</button>
+        <select id="voiceSelect" class="gb-select" title="選擇國語聲音" aria-label="選擇國語聲音"></select>
+      </div>
+    </div>
+
+    <div class="guide-body-wrap" id="guideClickArea" title="點我說話或開始導覽！">
+      <svg class="guide-svg" viewBox="0 0 100 108" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Muse 小精靈">
+        <defs>
+          <linearGradient id="museBodyGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+            <stop offset="0%" stop-color="#e0f2fe"/>
+            <stop offset="55%" stop-color="#ddd6fe"/>
+            <stop offset="100%" stop-color="#fce7f3"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Soft Little Feet -->
+        <ellipse cx="39" cy="92" rx="8" ry="5" fill="#c4b5fd"/>
+        <ellipse cx="61" cy="92" rx="8" ry="5" fill="#c4b5fd"/>
+
+        <!-- Left Stubby Arm -->
+        <ellipse cx="19" cy="64" rx="7" ry="5" transform="rotate(-22 19 64)" fill="#dbeafe" stroke="#c4b5fd" stroke-width="1.5"/>
+
+        <!-- Right Waving Arm -->
+        <ellipse class="guide-arm-r" cx="81" cy="62" rx="7" ry="5" transform="rotate(-28 81 62)" fill="#dbeafe" stroke="#c4b5fd" stroke-width="1.5"/>
+
+        <!-- Mochi-Cloud Body -->
+        <rect x="21" y="18" width="58" height="72" rx="29" fill="url(#museBodyGrad)" stroke="#c4b5fd" stroke-width="2"/>
+
+        <!-- Soft Gloss Highlight -->
+        <ellipse cx="38" cy="31" rx="9" ry="4.5" transform="rotate(-20 38 31)" fill="#ffffff" opacity="0.65"/>
+
+        <!-- Tiny Round Dot Eyes -->
+        <circle cx="39" cy="49" r="3.4" fill="#1e293b"/>
+        <circle cx="61" cy="49" r="3.4" fill="#1e293b"/>
+        <circle cx="40.2" cy="47.8" r="1.1" fill="#ffffff"/>
+        <circle cx="62.2" cy="47.8" r="1.1" fill="#ffffff"/>
+
+        <!-- Gentle Rosy Cheeks -->
+        <ellipse cx="31" cy="56" rx="5" ry="2.8" fill="#fda4af" opacity="0.72"/>
+        <ellipse cx="69" cy="56" rx="5" ry="2.8" fill="#fda4af" opacity="0.72"/>
+
+        <!-- Cute Minimal Smile -->
+        <path class="guide-mouth" d="M45 57 Q50 62 55 57" fill="none" stroke="#475569" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Curiosity Chest Modal -->
+  <div class="modal-backdrop" id="chestModal" role="dialog" aria-modal="true" aria-labelledby="chestModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="chestModalTitle">⭐ 我的好奇心寶箱</h3>
+        <button class="modal-close" id="closeChest" type="button" aria-label="關閉視窗">✕</button>
+      </div>
+      <p class="modal-desc">
+        點擊卡片上的星星，就能把「以後好想學會」的題目收進這裡！點選項目可以直接跳轉過去看。
+      </p>
+      <div id="chestList"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="visuals.js"></script>
+  <script src="guide.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

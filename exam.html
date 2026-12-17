@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>小一上期末考大挑戰（iPad 手寫＋注音版）</title>
+  <link rel="stylesheet" href="exam.css" />
+</head>
+<body>
+  <div class="exam-app">
+    <header class="exam-header">
+      <div class="header-left">
+        <a class="back-pill" href="index.html">⬅️ <span data-ruby="回(ㄏㄨㄟˊ)冒(ㄇㄠˋ)險(ㄒㄧㄢˇ)地(ㄉㄧˋ)圖(ㄊㄨˊ)"></span></a>
+        <div>
+          <h1 data-ruby="小(ㄒㄧㄠˇ)一(ㄧ)上(ㄕㄤˋ)期(ㄑㄧˊ)末(ㄇㄛˋ)考(ㄎㄠˇ)大(ㄉㄚˋ)挑(ㄊㄧㄠˇ)戰(ㄓㄢˋ)"></h1>
+          <p class="subtitle" data-ruby="翰(ㄏㄢˋ)林(ㄌㄧㄣˊ)版(ㄅㄢˇ)適(ㄕˋ)用(ㄩㄥˋ) ・ 支(ㄓ)援(ㄩㄢˊ)手(ㄕㄡˇ)寫(ㄒㄧㄝˇ)評(ㄆㄧㄥˊ)分(ㄈㄣ)與(ㄩˇ)全(ㄑㄩㄢˊ)注(ㄓㄨˋ)音(ㄧㄣ)"></p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="total-score-pill">
+          <span>🏆</span>
+          <span data-ruby="目(ㄇㄨˋ)前(ㄑㄧㄢˊ)總(ㄗㄨㄥˇ)分(ㄈㄣ)"></span>：
+          <strong id="totalScoreNum">0</strong>
+        </div>
+        <button class="report-btn" id="openReportBtn" type="button">
+          📋 <span data-ruby="看(ㄎㄢˋ)成(ㄔㄥˊ)績(ㄐㄧ)單(ㄉㄢ)"></span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="subject-tabs" id="subjectTabs" aria-label="科目切換"></nav>
+
+    <main class="exam-main" id="examMain"></main>
+  </div>
+
+  <!-- Report Card Modal -->
+  <div class="modal-backdrop" id="reportModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 data-ruby="🏆 期(ㄑㄧˊ)末(ㄇㄛˋ)考(ㄎㄠˇ)成(ㄔㄥˊ)績(ㄐㄧ)單(ㄉㄢ)"></h2>
+        <button class="modal-close" id="closeReportBtn" type="button">✕</button>
+      </div>
+      <div id="reportBody"></div>
+    </div>
+  </div>
+
+  <script src="exam.js"></script>
+</body>
+</html>
